@@ -18,8 +18,8 @@ export default function Home() {
   return (
     <main id="main-content">
       <Hero />
-      <About />
       <Services />
+      <About />
       <Process />
       <Portfolio />
       <Industries />

@@ -8,9 +8,15 @@ export function useWebGLSupport() {
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
-    const context = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    setSupported(Boolean(context));
-    setChecked(true);
+    try {
+      const context = canvas.getContext("webgl2");
+      setSupported(Boolean(context));
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      setSupported(false);
+    } finally {
+      setChecked(true);
+    }
   }, []);
 
   return { supported, checked };
