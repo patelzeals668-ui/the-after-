@@ -8,7 +8,7 @@ import { industries } from "@/lib/data/industries";
 import { services } from "@/lib/data/services";
 
 const inputClass =
-  "w-full border border-slate-300 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/10";
+  "editorial-input";
 
 export default function Contact({
   initialService,
@@ -59,14 +59,14 @@ export default function Contact({
   }
 
   return (
-    <section className="container grid gap-12 py-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:py-20">
+    <section className="studio-shell editorial-contact">
       <aside>
         <p className="eyebrow">Project discovery</p>
-        <h2 className="mt-4 text-3xl">A useful first conversation starts with context.</h2>
+        <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight">A useful first conversation starts with context.</h2>
         <p className="mt-5">
           Tell us what you want to improve or build. We can use the details to understand the problem before discussing an approach.
         </p>
-        <div className="mt-8 border-t border-slate-200 pt-6">
+        <div className="mt-8 border-t border-[#b7ad99] pt-6">
           <h3 className="text-sm font-bold uppercase tracking-wide">Privacy note</h3>
           <p className="mt-3 text-sm">
             This form does not transmit information to a server. If inquiry email delivery is configured, it opens a draft for you to review and send.
@@ -79,7 +79,7 @@ export default function Contact({
         )}
       </aside>
 
-      <form onSubmit={onSubmit} className="grid gap-5 border border-slate-200 bg-white p-6 shadow-card sm:grid-cols-2 sm:p-9">
+      <form onSubmit={onSubmit} className="editorial-form">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">Full name <span aria-hidden>*</span></label>
           <input id="name" name="name" required maxLength={100} autoComplete="name" className={inputClass} />
@@ -168,13 +168,13 @@ export default function Contact({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className={`mb-4 border p-4 text-sm ${notice.type === "error" ? "border-red-300 bg-red-50 text-red-900" : "border-blue-300 bg-blue-50 text-blue-900"}`}
+                className={`mb-4 border p-4 text-sm ${notice.type === "error" ? "border-red-300 bg-red-50 text-red-900" : "border-[#a2a98e] bg-[#e1e4d2] text-[#30392b]"}`}
               >
                 {notice.message}
               </motion.p>
             )}
           </AnimatePresence>
-          <button type="submit" disabled={!ready} className="btn-gradient w-full disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
+          <button type="submit" disabled={!ready} className="studio-nav-cta disabled:cursor-not-allowed disabled:opacity-50">
             Prepare inquiry <Send className="h-4 w-4" />
           </button>
           <p className="mt-3 text-xs text-ink-muted"><ArrowUpRight className="mr-1 inline h-3 w-3" />No information is transmitted unless an email draft is configured and you send it.</p>

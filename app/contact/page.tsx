@@ -19,8 +19,8 @@ export default async function ContactPage({ searchParams }: Props) {
   const selectedIndustry = industries.find((industry) => industry.slug === query.industry)?.slug;
 
   return (
-    <main id="main-content">
-      <PageHeader
+    <main id="main-content" className="studio-paper">
+      <PageHeader photo="collaboration"
         eyebrow="Contact / Project discovery"
         title="Tell us what you’re working on."
         description="A few details help frame the conversation. Sharing this form does not create an engagement or commit you to a particular solution."
