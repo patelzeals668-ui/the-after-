@@ -2,57 +2,32 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { caseStudies } from "@/lib/data/case-studies";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { Stagger, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="bg-slate-50 py-20 lg:py-28">
+    <section id="portfolio" className="bg-[#101c25] py-20 lg:py-28">
       <div className="container">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            align="left"
-            eyebrow="Illustrative work"
-            title="Engineering in context"
-            subtitle="Concept studies show how we approach real-world product and platform challenges. They are illustrative, not client engagements."
-          />
-          <Link href="/work" className="btn border border-slate-300 bg-white text-ink hover:-translate-y-0.5 hover:border-brand-blue hover:text-brand-blue">
-            Discuss Your Project <ArrowUpRight className="h-4 w-4" />
-          </Link>
+        <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/20 pb-10">
+          <div><span className="text-xs font-semibold uppercase tracking-[.18em] text-slate-400">04 / Engineering in context</span>
+            <h2 className="mt-5 text-4xl font-semibold tracking-[-.05em] text-white sm:text-6xl">See the possibilities.</h2>
+            <p className="mt-4 max-w-xl text-slate-300">Illustrative concept studies, not commissioned client engagements. Explore the business challenges and proposed engineering approaches.</p></div>
+          <Link href="/work" className="inline-flex items-center gap-2 border-b border-slate-400 pb-2 text-sm font-semibold text-white">All concepts <ArrowUpRight size={17} /></Link>
         </div>
-
-        <Stagger className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((c) => (
-            <StaggerItem key={c.title} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={c.image}
-                    alt={c.title}
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                    className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-deep shadow-sm">
-                    {c.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg leading-snug">{c.title}</h3>
-                  <p className="mt-2 text-sm">{c.summary}</p>
-                  <Link
-                    href={`/work/${c.slug}`}
-                    className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-blue"
-                    aria-label={`Read case study: ${c.title}`}
-                  >
-                    Read Case Study
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </article>
-            </StaggerItem>
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {caseStudies.map((study, index) => (
+            <article key={study.slug} className="group min-w-0">
+              <Link href={`/work/${study.slug}`} className="block overflow-hidden border border-white/15" aria-label={`Explore ${study.title}`}>
+                <Image src={study.image} alt="" placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              </Link>
+              <div className="mt-5 flex items-start justify-between gap-4">
+                <div><p className="text-xs uppercase tracking-[.13em] text-slate-400">0{index+1} / {study.category} / Concept</p>
+                  <h3 className="mt-3 text-2xl font-semibold text-white">{study.title}</h3>
+                  <p className="mt-2 text-sm text-slate-300">{study.summary}</p></div>
+                <Link href={`/work/${study.slug}`} aria-label={`Read ${study.title}`} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-500 text-white hover:bg-white hover:text-slate-900"><ArrowUpRight size={20} /></Link>
+              </div>
+            </article>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
