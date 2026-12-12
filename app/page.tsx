@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import SequenceFilm from "@/components/experience/SequenceFilm";
-import SpatialWall from "@/components/experience/SpatialWall";
-import ProductInspector from "@/components/experience/ProductInspector";
-import SystemMap from "@/components/experience/SystemMap";
-import About from "@/components/sections/home/About";
-import Services from "@/components/sections/home/Services";
-import Industries from "@/components/sections/home/Industries";
-import Process from "@/components/sections/home/Process";
+import CapabilityGallery from "@/components/experience/CapabilityGallery";
+import StudioJourney from "@/components/experience/StudioJourney";
+import IndustryAtlas from "@/components/experience/IndustryAtlas";
+import Portfolio from "@/components/sections/home/Portfolio";
 import CtaBanner from "@/components/sections/home/CtaBanner";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -20,13 +17,10 @@ export default function Home() {
   return (
     <main id="main-content">
       <SequenceFilm />
-      <SpatialWall />
-      <ProductInspector />
-      <SystemMap />
-      <Services />
-      <About />
-      <Process />
-      <Industries />
+      <CapabilityGallery />
+      <Portfolio />
+      <StudioJourney />
+      <IndustryAtlas />
       <CtaBanner />
     </main>
   );

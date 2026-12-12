@@ -17,10 +17,10 @@ export default async function ServicesPage({ searchParams }: Props) {
   const query = await searchParams;
   const initialService = services.find((service) => service.slug === query.service)?.id;
   return (
-    <main id="main-content" className="studio-paper">
+    <main id="main-content" className="studio-paper v7-services-page">
       <PageHeader photo="engineers"
         eyebrow="Services / Engineering capabilities"
-        title="Build the right thing. Build it to last."
+        title="The engineering catalogue."
         description="Explore practical engineering capabilities, technical considerations, and ways to collaborate. Scope and delivery are defined for each engagement."
         action={{ label: "Discuss a requirement", href: "/contact" }}
       />

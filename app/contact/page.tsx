@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/layout/PageHeader";
+
 import Contact from "@/components/sections/contact/Contact";
 import { industries } from "@/lib/data/industries";
 import { services } from "@/lib/data/services";
@@ -19,12 +19,8 @@ export default async function ContactPage({ searchParams }: Props) {
   const selectedIndustry = industries.find((industry) => industry.slug === query.industry)?.slug;
 
   return (
-    <main id="main-content" className="studio-paper">
-      <PageHeader photo="collaboration"
-        eyebrow="Contact / Project discovery"
-        title="Tell us what you’re working on."
-        description="A few details help frame the conversation. Sharing this form does not create an engagement or commit you to a particular solution."
-      />
+    <main id="main-content" className="studio-paper v7-contact-page">
+      <header className="v7-contact-intro"><span className="v7-section-label">THE NEXT CHAPTER / PROJECT DISCOVERY</span><h1>What shall we<br/><em>make together?</em></h1><p>Describe the problem, shape a brief, and prepare an inquiry. Nothing is sent until you choose to send the email draft.</p></header>
       <Contact initialService={selectedService} initialIndustry={selectedIndustry} />
     </main>
   );

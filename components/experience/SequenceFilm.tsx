@@ -6,7 +6,7 @@ import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 const COUNT=48,PER=16;
 const chapters=[
- {title:"Ideas become products.",description:"Product engineering, software and digital experiences.",image:"/images/hero.jpg",href:"/services?service=custom-software"},
+ {title:"Ideas become products.",description:"Product engineering, software and digital experiences.",image:"/images/hero.jpg",href:"/services?service=custom-software-development"},
  {title:"Data becomes action.",description:"Intelligent workflows and connected industrial operations.",image:"/images/manufacturing.jpg",href:"/services?service=ai-automation"},
  {title:"Systems become foundations.",description:"Cloud infrastructure, architecture and dependable operations.",image:"/images/cloud.jpg",href:"/services?service=cloud-devops"}
 ];
@@ -53,9 +53,9 @@ export default function SequenceFilm(){
  return <section ref={root} className="film-track" aria-label="Scroll-driven technology film">
  <div className="film-sticky"><div className="film-screen" style={{backgroundImage:"url("+chapter.image+")"}}>
  <canvas ref={canvas} className={ready?"film-canvas ready":"film-canvas"} aria-hidden="true"/><div className="film-vignette"/>
- <div className="film-top"><span>THE AFTER® / FIELD NOTES</span><span>0{Math.floor(frame/PER)+1} — 03</span></div>
+ <div className="film-top"><span>THE AFTER / FIELD NOTES</span><span>0{Math.floor(frame/PER)+1} — 03</span></div>
  <div className="film-content"><span className="film-label">Software / AI / Infrastructure</span><h1>{chapter.title}</h1><p>{chapter.description}</p><Link href={chapter.href} className="film-link">Discover capability <ArrowUpRight size={18}/></Link></div>
- <div className="film-bottom"><div className="film-controls"><label htmlFor="film-seek">Explore the film</label><input id="film-seek" type="range" min={0} max={COUNT-1} value={frame} onChange={event=>seek(Number(event.target.value))}/><span>{String(frame+1).padStart(2,"0")} / {COUNT}</span></div><a href="#services">Enter the showcase <ArrowDown size={18}/></a></div>
+ <div className="film-bottom"><div className="film-controls"><label htmlFor="film-seek">Explore the film</label><input id="film-seek" type="range" min={0} max={COUNT-1} value={frame} onChange={event=>seek(Number(event.target.value))}/><span>{String(frame+1).padStart(2,"0")} / {COUNT}</span></div><a href="#capabilities">Explore our disciplines <ArrowDown size={18}/></a></div>
  </div><div className="film-caption"><span>Context photography · original camera-crop sequence</span><span>{source==="frames"?"Canvas / numbered WebP frames":source==="photos"?"Canvas / photo fallback":"Preparing local frames"}</span></div></div>
  </section>
 }

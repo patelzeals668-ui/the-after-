@@ -12,10 +12,10 @@ export const metadata: Metadata = createPageMetadata(
 
 export default function WorkPage() {
   return (
-    <main id="main-content" className="studio-paper">
+    <main id="main-content" className="studio-paper v7-work-page">
       <PageHeader photo="workplace"
         eyebrow="Our work / Concept studies"
-        title="Engineering ideas, made tangible."
+        title="An exhibition of possibilities."
         description="The examples on this page are illustrative concepts—not client engagements, shipped products, or verified outcomes."
       />
       <SpatialWall />

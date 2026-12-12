@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import IndustryAtlas from "@/components/experience/IndustryAtlas";
 import SystemMap from "@/components/experience/SystemMap";
 import PageHeader from "@/components/layout/PageHeader";
 import Photography from "@/components/ui/Photography";
@@ -17,14 +18,14 @@ export const metadata: Metadata = createPageMetadata(
 
 export default function IndustriesPage() {
   return (
-    <main id="main-content" className="studio-paper">
+    <main id="main-content" className="studio-paper v7-industries-page">
       <PageHeader photo="manufacturing"
         eyebrow="Industries / Context matters"
         title="Technology shaped around the work."
         description="Industry context influences workflows, data, integration, and risk. Explore common considerations, then define what applies to your organisation."
         action={{ label: "Discuss your context", href: "/contact" }}
       />
-      <SystemMap />
+      <IndustryAtlas full />
       <section className="studio-shell studio-section">
         <nav aria-label="Industries" className="studio-filters mb-12">
           {industries.map(({ slug, name }) => (
@@ -94,6 +95,7 @@ export default function IndustriesPage() {
           })}
         </div>
       </section>
+      <SystemMap />
     </main>
   );
 }
