@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/home/Hero";
+import Exhibition from "@/components/sections/home/Exhibition";
 import About from "@/components/sections/home/About";
 import Services from "@/components/sections/home/Services";
 import Industries from "@/components/sections/home/Industries";
@@ -18,10 +19,11 @@ export default function Home() {
   return (
     <main id="main-content">
       <Hero />
+      <Exhibition />
+      <Portfolio />
       <Services />
       <About />
       <Process />
-      <Portfolio />
       <Industries />
       <CtaBanner />
     </main>
