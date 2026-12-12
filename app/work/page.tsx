@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import PageHeader from "@/components/layout/PageHeader";
+import PortfolioGrid from "@/components/sections/work/PortfolioGrid";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata(
+  "Illustrative Work",
+  "Explore illustrative engineering concepts for commerce, business operations, AI-assisted workflows, and connected systems.",
+  "/work",
+);
+
+export default function WorkPage() {
+  return (
+    <main id="main-content">
+      <PageHeader
+        eyebrow="Our work / Concept studies"
+        title="Engineering ideas, made tangible."
+        description="The examples on this page are illustrative concepts—not client engagements, shipped products, or verified outcomes."
+      />
+      <section className="container py-14 lg:py-20">
+        <PortfolioGrid />
+      </section>
+    </main>
+  );
+}
