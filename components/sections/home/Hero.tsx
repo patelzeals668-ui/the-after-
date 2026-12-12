@@ -1,37 +1,28 @@
-"use client";
-
-import { useRef,useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion,useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowDown,ArrowUpRight } from "lucide-react";
-import StudioStage from "@/components/3d/StudioStage";
-import { worlds } from "@/lib/data/editorial";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Photography from "@/components/ui/Photography";
+import type { PhotoKey } from "@/lib/data/photography";
 
-gsap.registerPlugin(useGSAP);
-export default function Hero(){
- const root=useRef<HTMLElement>(null);const [progress,setProgress]=useState(0);const reduced=useReducedMotion();
- const chapter=Math.min(2,Math.floor(progress*3));const current=worlds[chapter];
- useGSAP(()=>{gsap.registerPlugin(ScrollTrigger);const media=gsap.matchMedia();media.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)",()=>{
-   ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",onUpdate:self=>setProgress(self.progress)});
-   return()=>setProgress(0);
- });return()=>media.revert();},{scope:root});
- return <section id="home" ref={root} className="world-scroll">
-   <div className="world-sticky">
-     <div className="world-meta"><span>THE AFTER® / Technology studio</span><span>Ideas today. A better tomorrow.</span></div>
-     <div className="world-grid">
-       <div className="world-copy">
-         <span className="studio-index">{current.label}</span>
-         <motion.h1 key={current.title} initial={reduced?false:{y:16,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:reduced?0:.4}}>{current.title}</motion.h1>
-         <p>{current.description}</p>
-         <Link className="studio-link" href={`/services?service=${current.service}`}>Discover the approach <ArrowUpRight size={18}/></Link>
-       </div>
-       <div className="world-visual"><StudioStage progress={progress}/><div className="world-annotation"><span>FIG. 01</span><span>Connected digital systems / Concept</span></div></div>
-     </div>
-     <div className="world-footer"><span>0{chapter+1} / 03</span><div className="world-progress" aria-hidden><span style={{width:`${(progress*100)}%`}}/></div><a href="#services">Explore services <ArrowDown size={16}/></a></div>
-   </div>
-   <div className="world-mobile-chapters">{worlds.slice(1).map(item=><article key={item.service}><span className="studio-index">{item.label}</span><h2>{item.title}</h2><p>{item.description}</p><Link className="studio-link" href={`/services?service=${item.service}`}>Discover the approach <ArrowUpRight size={16}/></Link></article>)}</div>
- </section>;
+const scenes: { number: string; label: string; title: string; description: string; photo: PhotoKey; href: string; link: string }[] = [
+  { number:"01", label:"Software engineering", title:"Make what comes next.", description:"Software development, IT consulting and technology engineering for the challenges your business faces today.", photo:"engineers", href:"/contact", link:"Start a project" },
+  { number:"02", label:"AI & automation", title:"Technology at work.", description:"Connect people, information and real processes. Make repetitive work simpler while keeping human judgment where it matters.", photo:"manufacturing", href:"/services?service=ai-automation", link:"Explore automation" },
+  { number:"03", label:"Cloud & architecture", title:"Built for what follows.", description:"Design the foundations that help digital products grow, operate reliably and adapt to change.", photo:"infrastructure", href:"/services?service=cloud-devops", link:"Explore cloud engineering" },
+];
+
+export default function Hero() {
+  return <section id="home" aria-label="Technology in the real world" className="photo-story">
+    {scenes.map((scene,i) => <article key={scene.number} className={`photo-chapter photo-chapter-${i+1}`}>
+      <div className="photo-chapter-media" data-photo-motion><Photography photo={scene.photo} priority={i===0} sizes="100vw" decorative/></div>
+      <div className="photo-chapter-shade" aria-hidden="true"/>
+      <div className="studio-shell photo-chapter-content">
+        <div className="photo-chapter-top"><span>THE AFTER / {scene.label}</span><span>0{i+1} — 03</span></div>
+        <div className="photo-chapter-copy">
+          {i===0?<h1>{scene.title}</h1>:<h2>{scene.title}</h2>}
+          <p>{scene.description}</p>
+          <Link href={scene.href} className="photo-cta">{scene.link}<ArrowUpRight size={20}/></Link>
+        </div>
+        <div className="photo-chapter-bottom"><span>Ideas today. A better tomorrow.</span>{i===0?<a href="#services">Explore services <ArrowDown size={16}/></a>:<span>Context photography</span>}</div>
+      </div>
+    </article>)}
+  </section>;
 }
