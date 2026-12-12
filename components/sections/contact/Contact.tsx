@@ -19,12 +19,16 @@ export default function Contact({
 }) {
   const [notice, setNotice] = useState<{ type: "error" | "info"; message: string } | null>(null);
   const [ready, setReady] = useState(false);
+  const [step,setStep]=useState(0);
+  const [summary,setSummary]=useState<string[]>([]);
+  function next(form:HTMLFormElement){const current=form.querySelector<HTMLElement>("[data-step='"+step+"']");if(!current)return;for(const field of Array.from(current.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>("input,select,textarea"))){if(!field.reportValidity())return;}const data=new FormData(form);if(step===1)setSummary([String(data.get("name")||""),services.find(s=>s.slug===data.get("service"))?.title||"Service not selected",industries.find(i=>i.slug===data.get("industry"))?.name||"Industry not selected",String(data.get("scope")||"Scope not selected")]);setStep(n=>Math.min(2,n+1));}
 
   useEffect(() => setReady(true), []);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if(step<2){next(form);return;}
     if (!form.reportValidity()) return;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
@@ -79,7 +83,9 @@ export default function Contact({
         )}
       </aside>
 
-      <form onSubmit={onSubmit} className="editorial-form">
+      <form onSubmit={onSubmit} noValidate className="editorial-form v7-guided-form">
+        <div className="v7-contact-steps">{["01 / About you","02 / Project","03 / Review"].map((label,i)=><button type="button" key={label} aria-current={i===step?"step":undefined} disabled={i>step} onClick={()=>setStep(i)}>{label}</button>)}</div>
+        <div data-step="0" hidden={step!==0} className="v7-contact-fields">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">Full name <span aria-hidden>*</span></label>
           <input id="name" name="name" required maxLength={100} autoComplete="name" className={inputClass} />
@@ -96,6 +102,8 @@ export default function Contact({
           <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">Phone <span className="font-normal text-ink-muted">(optional)</span></label>
           <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={inputClass} />
         </div>
+        </div>
+        <div data-step="1" hidden={step!==1} className="v7-contact-fields">
         <div>
           <label htmlFor="service" className="mb-1.5 block text-sm font-semibold">Service of interest</label>
           <select id="service" name="service" defaultValue={initialService ?? ""} className={inputClass}>
@@ -155,6 +163,9 @@ export default function Contact({
           <textarea id="description" name="description" required minLength={20} maxLength={5000} rows={6} placeholder="What are you trying to achieve, and what should we understand about the current situation?" className={`${inputClass} resize-y`} />
           <p className="mt-1 text-xs text-ink-muted">Please provide at least 20 characters and do not include passwords or sensitive personal data.</p>
         </div>
+        </div>
+        <div data-step="2" hidden={step!==2} className="v7-contact-fields">
+        <div className="v7-brief-summary"><h3>Review your brief</h3>{summary.map((x,i)=><p key={i}>{x}</p>)}<p>Use Back to edit your information before preparing the email.</p></div>
         <div className="flex items-start gap-3 sm:col-span-2">
           <input id="consent" name="consent" type="checkbox" required className="mt-1 h-4 w-4 accent-brand-blue" />
           <label htmlFor="consent" className="text-sm">I agree that the information I enter may be used to respond to this inquiry. <span aria-hidden>*</span></label>
@@ -179,6 +190,8 @@ export default function Contact({
           </button>
           <p className="mt-3 text-xs text-ink-muted"><ArrowUpRight className="mr-1 inline h-3 w-3" />No information is transmitted unless an email draft is configured and you send it.</p>
         </div>
+        </div>
+        <div className="v7-contact-navigation">{step>0&&<button type="button" onClick={()=>setStep(n=>n-1)}>Back</button>}{step<2&&<button type="button" onClick={event=>{const form=event.currentTarget.form;if(form)next(form)}}>Continue <ArrowUpRight size={18}/></button>}</div>
       </form>
     </section>
   );

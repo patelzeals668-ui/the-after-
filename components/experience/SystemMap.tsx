@@ -6,8 +6,8 @@ import {motion,useReducedMotion} from "framer-motion";
 import {ArrowUpRight,Minus,Plus,RotateCcw} from "lucide-react";
 const zones=[
  {id:"capture",label:"01 / Capture",x:55,y:55,w:270,h:180,service:"ai-automation",description:"Connect data sources and normalize signals without changing production controls.",nodes:["Equipment events","Documents","Business APIs"]},
- {id:"process",label:"02 / Process",x:375,y:55,w:270,h:180,service:"custom-software",description:"Route data and work through explicit rules and integration boundaries.",nodes:["Validation","Workflow engine","Data storage"]},
- {id:"experience",label:"03 / Experience",x:55,y:285,w:270,h:180,service:"web-mobile",description:"Deliver useful views and decisions to the people working with the system.",nodes:["Operations dashboard","Review queue","User interface"]},
+ {id:"process",label:"02 / Process",x:375,y:55,w:270,h:180,service:"custom-software-development",description:"Route data and work through explicit rules and integration boundaries.",nodes:["Validation","Workflow engine","Data storage"]},
+ {id:"experience",label:"03 / Experience",x:55,y:285,w:270,h:180,service:"web-mobile-development",description:"Deliver useful views and decisions to the people working with the system.",nodes:["Operations dashboard","Review queue","User interface"]},
  {id:"operate",label:"04 / Operate",x:375,y:285,w:270,h:180,service:"cloud-devops",description:"Monitor health, define recovery and make ownership clear.",nodes:["Observability","Access management","Recovery plan"]}
 ];
 const initial={x:0,y:0,scale:1};
