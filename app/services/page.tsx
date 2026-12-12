@@ -16,7 +16,7 @@ export default async function ServicesPage({ searchParams }: Props) {
   const query = await searchParams;
   const initialService = services.find((service) => service.slug === query.service)?.id;
   return (
-    <main id="main-content">
+    <main id="main-content" className="studio-paper">
       <PageHeader
         eyebrow="Services / Engineering capabilities"
         title="Build the right thing. Build it to last."

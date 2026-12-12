@@ -19,7 +19,7 @@ export default async function ContactPage({ searchParams }: Props) {
   const selectedIndustry = industries.find((industry) => industry.slug === query.industry)?.slug;
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="studio-paper">
       <PageHeader
         eyebrow="Contact / Project discovery"
         title="Tell us what you’re working on."

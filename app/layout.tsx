@@ -6,6 +6,7 @@ import { site } from "@/lib/data/company";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/motion/PageTransition";
+import EditorialMotion from "@/components/motion/EditorialMotion";
 
 const heading = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F172A",
+  themeColor: "#f4f0e7",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Link href="#main-content" className="skip-link">Skip to content</Link>
         <Navbar />
         <script type="application/ld+json">{JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
-        <PageTransition>{children}</PageTransition>
+        <PageTransition><EditorialMotion>{children}</EditorialMotion></PageTransition>
         <Footer />
       </body>
     </html>

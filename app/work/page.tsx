@@ -11,13 +11,13 @@ export const metadata: Metadata = createPageMetadata(
 
 export default function WorkPage() {
   return (
-    <main id="main-content">
+    <main id="main-content" className="studio-paper">
       <PageHeader
         eyebrow="Our work / Concept studies"
         title="Engineering ideas, made tangible."
         description="The examples on this page are illustrative concepts—not client engagements, shipped products, or verified outcomes."
       />
-      <section className="container py-14 lg:py-20">
+      <section className="studio-shell studio-section">
         <PortfolioGrid />
       </section>
     </main>

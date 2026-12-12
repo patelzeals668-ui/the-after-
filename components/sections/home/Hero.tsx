@@ -14,13 +14,13 @@ gsap.registerPlugin(useGSAP);
 export default function Hero(){
  const root=useRef<HTMLElement>(null);const [progress,setProgress]=useState(0);const reduced=useReducedMotion();
  const chapter=Math.min(2,Math.floor(progress*3));const current=worlds[chapter];
- useGSAP(()=>{gsap.registerPlugin(ScrollTrigger);const media=gsap.matchMedia();media.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)",()=>{
+ useGSAP(()=>{gsap.registerPlugin(ScrollTrigger);const media=gsap.matchMedia();media.add("(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",()=>{
    ScrollTrigger.create({trigger:root.current,start:"top top",end:"bottom bottom",onUpdate:self=>setProgress(self.progress)});
    return()=>setProgress(0);
  });return()=>media.revert();},{scope:root});
  return <section id="home" ref={root} className="world-scroll">
    <div className="world-sticky">
-     <div className="world-meta"><span>THE AFTER® / Technology studio</span><span>Ideas today. A better tomorrow.</span></div>
+     <div className="world-meta"><span>THE AFTER / Technology studio</span><span>Ideas today. A better tomorrow.</span></div>
      <div className="world-grid">
        <div className="world-copy">
          <span className="studio-index">{current.label}</span>
