@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components hooks lib types --ext .ts,.tsx",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare:experience": "node scripts/prepare-experience.cjs",
+    "predev": "npm run prepare:experience",
+    "prebuild": "npm run prepare:experience"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

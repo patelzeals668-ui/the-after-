@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import SpatialWall from "@/components/experience/SpatialWall";
 import PortfolioGrid from "@/components/sections/work/PortfolioGrid";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -17,6 +18,7 @@ export default function WorkPage() {
         title="Engineering ideas, made tangible."
         description="The examples on this page are illustrative concepts—not client engagements, shipped products, or verified outcomes."
       />
+      <SpatialWall />
       <section className="studio-shell studio-section">
         <PortfolioGrid />
       </section>
