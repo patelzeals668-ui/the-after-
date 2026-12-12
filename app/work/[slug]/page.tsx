@@ -4,6 +4,7 @@ import { studyPhoto } from "@/lib/data/photography";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/layout/PageHeader";
+import ConceptDemo from "@/components/sections/work/ConceptDemo";
 import { caseStudies } from "@/lib/data/case-studies";
 import { services } from "@/lib/data/services";
 import { createPageMetadata } from "@/lib/seo";
@@ -49,6 +50,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <figcaption className="sr-only">Context photograph for {study.title}; not a client project image.</figcaption>
         </figure>
         <p className="photo-caption">Context photography; not a photograph of completed work.</p>
+        <ConceptDemo slug={study.slug}/>
         <section className="editorial-block editorial-split">
           <h2 className="text-2xl">Concept overview</h2>
           <p className="text-lg">{study.overview}</p>
