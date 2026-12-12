@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import ProductInspector from "@/components/experience/ProductInspector";
 import ServiceExplorer from "@/components/sections/services/ServiceExplorer";
 import { services } from "@/lib/data/services";
 import { createPageMetadata } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default async function ServicesPage({ searchParams }: Props) {
         action={{ label: "Discuss a requirement", href: "/contact" }}
       />
       <ServiceExplorer initialService={initialService} />
+      <ProductInspector />
     </main>
   );
 }

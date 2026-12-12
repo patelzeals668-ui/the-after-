@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated photographic sequence (reproducible by npm run prepare:experience)
+/public/experience/generated/

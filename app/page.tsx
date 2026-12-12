@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Hero from "@/components/sections/home/Hero";
+import SequenceFilm from "@/components/experience/SequenceFilm";
+import SpatialWall from "@/components/experience/SpatialWall";
+import ProductInspector from "@/components/experience/ProductInspector";
+import SystemMap from "@/components/experience/SystemMap";
 import About from "@/components/sections/home/About";
 import Services from "@/components/sections/home/Services";
 import Industries from "@/components/sections/home/Industries";
 import Process from "@/components/sections/home/Process";
-import Portfolio from "@/components/sections/home/Portfolio";
 import CtaBanner from "@/components/sections/home/CtaBanner";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -17,11 +19,13 @@ export const metadata: Metadata = createPageMetadata(
 export default function Home() {
   return (
     <main id="main-content">
-      <Hero />
+      <SequenceFilm />
+      <SpatialWall />
+      <ProductInspector />
+      <SystemMap />
       <Services />
       <About />
       <Process />
-      <Portfolio />
       <Industries />
       <CtaBanner />
     </main>

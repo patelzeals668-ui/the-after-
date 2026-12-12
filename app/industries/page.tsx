@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SystemMap from "@/components/experience/SystemMap";
 import PageHeader from "@/components/layout/PageHeader";
 import Photography from "@/components/ui/Photography";
 import { industryPhotos } from "@/lib/data/photography";
@@ -23,6 +24,7 @@ export default function IndustriesPage() {
         description="Industry context influences workflows, data, integration, and risk. Explore common considerations, then define what applies to your organisation."
         action={{ label: "Discuss your context", href: "/contact" }}
       />
+      <SystemMap />
       <section className="studio-shell studio-section">
         <nav aria-label="Industries" className="studio-filters mb-12">
           {industries.map(({ slug, name }) => (
