@@ -19,6 +19,7 @@ export default function Hero() {
   const [selected, setSelected] = useState<string>(experienceModes[0].id);
   const [exploded, setExploded] = useState(true);
   const [view, setView] = useState(0);
+  const [sceneFailed, setSceneFailed] = useState(false);
   const reduced = useReducedMotion();
   const { supported, checked } = useWebGLSupport();
   const section = useRef<HTMLElement>(null);
@@ -56,12 +57,12 @@ export default function Hero() {
           <div className={styles.viewer}>
             <div className={styles.viewerTop}><span>THE AFTER / SYSTEM 01</span><span>Interactive concept</span></div>
             <div className={styles.scene}>
-              <EngineeringViewer selected={selected} exploded={exploded} view={view} supported={checked && supported} />
+              <EngineeringViewer selected={selected} exploded={exploded} view={view} supported={checked && supported && !sceneFailed} onSceneError={() => setSceneFailed(true)} />
               <div className={styles.sceneLabel}><span style={{ backgroundColor: mode.color }} />{mode.layer} layer</div>
             </div>
             <div className={styles.controls}>
               <button type="button" aria-pressed={exploded} onClick={() => setExploded(v => !v)}><Layers size={16} />{exploded ? "Assemble" : "Explode"}</button>
-              {supported && !reduced && <button type="button" onClick={() => setView(v => (v + 1) % 4)}><RotateCw size={16} /> Rotate view</button>}
+              {supported && !sceneFailed && !reduced && <button type="button" onClick={() => setView(v => (v + 1) % 4)}><RotateCw size={16} /> Rotate view</button>}
               <span>Illustrative system</span>
             </div>
           </div>

@@ -4,8 +4,8 @@ Original homepage art direction inspired by experience-led product showrooms, no
 
 - Existing service data, routes, case studies and contact form remain authoritative.
 - The homepage offers six business goals, a responsive procedural 3D system model with selectable layers, assemble/explode and rotation controls, plus service-specific enquiry links.
-- React Three Fiber owns scene rendering, Framer Motion owns text transitions, GSAP owns the scroll progress indicator. No new runtime dependencies or external models.
-- Static SVG fallback for reduced motion, absent WebGL, and offscreen scenes. No live rendering is necessary to read or use service links.
+- React Three Fiber owns scene rendering, Framer Motion owns text transitions, GSAP owns the scroll progress indicator and scroll-led project journey. No new runtime dependencies or external models.
+- Static SVG fallback for reduced motion, absent WebGL, scene errors and offscreen scenes. On-demand WebGL rendering stops after transitions settle. No live rendering is necessary to read or use service links.
 - The existing service pages, contact workflow and concept labels are preserved. No new client claims.
 
 ## Acceptance checks (not yet executed)

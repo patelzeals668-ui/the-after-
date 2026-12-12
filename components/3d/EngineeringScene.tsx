@@ -1,8 +1,8 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox, Edges } from "@react-three/drei";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { MathUtils, type Group } from "three";
 import { experienceModes } from "@/lib/data/experience";
 
@@ -50,15 +50,26 @@ function SystemModel({ selected, exploded, view, reducedMotion }: EngineeringSce
   const root = useRef<Group>(null);
   const layerRefs = useRef<(Group | null)[]>([]);
   const angle = view * Math.PI / 2;
-  const targetY = (i: number) => (i - 2.5) * (exploded ? 0.59 : 0.32);
+  const targetY = (i: number) => -1.55 + i * (exploded ? 0.59 : 0.32);
+  const invalidate = useThree(state => state.invalidate);
+  useEffect(() => { invalidate(); }, [selected, exploded, view, reducedMotion, invalidate]);
+  // Render only while a requested transition is settling.
   useFrame((_, delta) => {
     if (reducedMotion) return;
-    if (root.current) root.current.rotation.y = MathUtils.damp(root.current.rotation.y, angle, 5, delta);
+    let moving = false;
+    const dt = Math.max(0.016, Math.min(delta, 0.05));
+    function settle(value: number, target: number, speed: number) {
+      if (Math.abs(value - target) < 0.002) return target;
+      moving = true;
+      return MathUtils.damp(value, target, speed, dt);
+    }
+    if (root.current) root.current.rotation.y = settle(root.current.rotation.y, angle, 5);
     layerRefs.current.forEach((layer, i) => {
       if (!layer) return;
-      layer.position.y = MathUtils.damp(layer.position.y, targetY(i), 6, delta);
-      layer.position.x = MathUtils.damp(layer.position.x, selected === layers[i] ? 0.38 : 0, 6, delta);
+      layer.position.y = settle(layer.position.y, targetY(i), 6);
+      layer.position.x = settle(layer.position.x, selected === layers[i] ? 0.38 : 0, 6);
     });
+    if (moving) invalidate();
   });
   return (
     <group ref={root} rotation={[0, reducedMotion ? angle : 0, 0]}>
@@ -67,7 +78,7 @@ function SystemModel({ selected, exploded, view, reducedMotion }: EngineeringSce
         const chosen = id === selected;
         return (
           <group key={id} ref={node => { layerRefs.current[i] = node; }}
-            position={[reducedMotion && chosen ? 0.38 : 0, reducedMotion ? targetY(i) : (i - 2.5) * 0.59, 0]}>
+            position={[reducedMotion && chosen ? 0.38 : 0, reducedMotion ? targetY(i) : -1.55 + i * 0.59, 0]}>
             <RoundedBox args={[2.85, 0.17, 1.85]} radius={0.075} smoothness={3}>
               <meshStandardMaterial color={chosen ? mode.color : "#314456"} roughness={0.38} metalness={0.66}
                 emissive={chosen ? mode.color : "#000000"} emissiveIntensity={chosen ? 0.12 : 0} />
@@ -87,7 +98,7 @@ function SystemModel({ selected, exploded, view, reducedMotion }: EngineeringSce
 export default function EngineeringScene(props: EngineeringSceneProps) {
   return (
     <Canvas camera={{ position: [5.1, 3.2, 6.8], fov: 39 }} dpr={[1, 1.5]}
-      frameloop={!props.active || props.reducedMotion ? "demand" : "always"}
+      frameloop="demand"
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ width: "100%", height: "100%" }}>
       <ambientLight intensity={0.85} />
